@@ -1,0 +1,55 @@
+import type { Job } from '@/lib/types';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Briefcase, MapPin, DollarSign, Clock } from 'lucide-react';
+import Link from 'next/link';
+import { formatDistanceToNow } from 'date-fns';
+
+type JobCardProps = {
+  job: Job;
+};
+
+export default function JobCard({ job }: JobCardProps) {
+  return (
+    <Card className="flex h-full flex-col transition-shadow hover:shadow-lg">
+      <CardHeader>
+        <div className="flex items-start justify-between">
+          <div>
+            <CardTitle className="font-headline text-xl">{job.title}</CardTitle>
+            <CardDescription className="flex items-center gap-2 pt-1">
+              <Briefcase className="h-4 w-4" /> {job.company}
+            </CardDescription>
+          </div>
+          <Badge variant={job.type === 'Internship' ? 'default' : 'secondary'} className="shrink-0">
+            {job.type}
+          </Badge>
+        </div>
+      </CardHeader>
+      <CardContent className="flex-grow space-y-3">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <MapPin className="h-4 w-4" />
+          <span>{job.location}</span>
+        </div>
+        {job.salary && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <DollarSign className="h-4 w-4" />
+            <span>{job.salary}</span>
+          </div>
+        )}
+        <p className="line-clamp-3 text-sm text-foreground/80">
+          {job.description}
+        </p>
+      </CardContent>
+      <CardFooter className="flex justify-between">
+         <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Clock className="h-4 w-4" />
+            <span>{formatDistanceToNow(new Date(job.postedAt), { addSuffix: true })}</span>
+        </div>
+        <Button asChild>
+          <Link href={`/jobs/${job.id}`}>View Details</Link>
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

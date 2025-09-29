@@ -1,0 +1,67 @@
+'use server';
+
+/**
+ * @fileOverview Parses a resume to pre-fill application form fields.
+ *
+ * - resumeParsingForApplicationPrefill - A function that takes resume data and pre-fills the application form.
+ * - ResumeParsingInput - The input type for the resumeParsingForApplicationPrefill function.
+ * - ResumeParsingOutput - The return type for the resumeParsingForApplicationPrefill function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const ResumeParsingInputSchema = z.object({
+  resumeDataUri: z
+    .string()
+    .describe(
+      "The resume file as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type ResumeParsingInput = z.infer<typeof ResumeParsingInputSchema>;
+
+const ResumeParsingOutputSchema = z.object({
+  name: z.string().describe('The name of the applicant.'),
+  email: z.string().email().describe('The email address of the applicant.'),
+  phone: z.string().describe('The phone number of the applicant.'),
+  experience: z.string().describe('A summary of the applicant\'s experience.'),
+  education: z.string().describe('A summary of the applicant\'s education.'),
+  skills: z.string().describe('A comma separated list of skills.'),
+});
+export type ResumeParsingOutput = z.infer<typeof ResumeParsingOutputSchema>;
+
+export async function resumeParsingForApplicationPrefill(
+  input: ResumeParsingInput
+): Promise<ResumeParsingOutput> {
+  return resumeParsingFlow(input);
+}
+
+const resumeParsingPrompt = ai.definePrompt({
+  name: 'resumeParsingPrompt',
+  input: {schema: ResumeParsingInputSchema},
+  output: {schema: ResumeParsingOutputSchema},
+  prompt: `You are an expert resume parser. Extract the following information from the resume:
+
+  - Name
+  - Email
+  - Phone Number
+  - Experience
+  - Education
+  - Skills (comma separated list)
+
+  Resume: {{media url=resumeDataUri}}
+
+  Make sure the email is a valid email address.`,
+});
+
+const resumeParsingFlow = ai.defineFlow(
+  {
+    name: 'resumeParsingFlow',
+    inputSchema: ResumeParsingInputSchema,
+    outputSchema: ResumeParsingOutputSchema,
+  },
+  async input => {
+    const {output} = await resumeParsingPrompt(input);
+    return output!;
+  }
+);

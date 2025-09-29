@@ -1,0 +1,66 @@
+'use client';
+
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+
+export default function ProfilePage() {
+  const { user, loading, logout } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+
+  if (loading) {
+    return <div className="container mx-auto px-4 py-12 text-center">Loading...</div>;
+  }
+  
+  if (!user) {
+    return (
+        <div className="container mx-auto px-4 py-12 text-center">
+            <p className='mb-4'>You must be logged in to view your profile.</p>
+            <Button asChild>
+                <Link href="/login">
+                    Go to Login
+                </Link>
+            </Button>
+        </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto max-w-2xl px-4 py-12">
+      <Card>
+        <CardHeader className="text-center">
+            <div className='flex justify-center mb-4'>
+                <Avatar className="h-24 w-24 text-3xl">
+                    <AvatarFallback>{user.email?.[0].toUpperCase()}</AvatarFallback>
+                </Avatar>
+            </div>
+          <CardTitle className="font-headline text-3xl">My Profile</CardTitle>
+          <CardDescription>View and manage your account details.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+            <div className='space-y-2'>
+                <p className='font-semibold'>Email Address</p>
+                <p className='text-muted-foreground'>{user.email}</p>
+            </div>
+            <div className='space-y-2'>
+                <p className='font-semibold'>User ID</p>
+                <p className='text-muted-foreground text-sm'>{user.uid}</p>
+            </div>
+            <Button onClick={logout} variant="destructive" className="w-full sm:w-auto">
+                Log Out
+            </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

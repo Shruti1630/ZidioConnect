@@ -1,0 +1,5 @@
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/resume-parsing-for-application-prefill.ts';
+import '@/ai/flows/application-summary-generator.ts';

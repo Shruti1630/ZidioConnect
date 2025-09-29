@@ -1,0 +1,48 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import { jobs } from '@/lib/data';
+import JobFilters from '@/components/jobs/JobFilters';
+import JobList from '@/components/jobs/JobList';
+
+export default function JobsPage() {
+  const [filters, setFilters] = useState({
+    search: '',
+    location: '',
+    type: '',
+  });
+
+  const uniqueLocations = useMemo(() => Array.from(new Set(jobs.map(job => job.location))), []);
+  const uniqueTypes = useMemo(() => Array.from(new Set(jobs.map(job => job.type))), []);
+
+  const filteredJobs = useMemo(() => {
+    return jobs.filter(job => {
+      const searchLower = filters.search.toLowerCase();
+      const matchesSearch =
+        job.title.toLowerCase().includes(searchLower) ||
+        job.company.toLowerCase().includes(searchLower);
+      const matchesLocation = filters.location ? job.location === filters.location : true;
+      const matchesType = filters.type ? job.type === filters.type : true;
+      
+      return matchesSearch && matchesLocation && matchesType;
+    });
+  }, [filters]);
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <header className="mb-8 text-center">
+        <h1 className="font-headline text-5xl font-bold">Find Your Opportunity</h1>
+        <p className="mt-2 text-lg text-muted-foreground">
+          Browse through dozens of internships and entry-level jobs.
+        </p>
+      </header>
+      <JobFilters 
+        filters={filters} 
+        setFilters={setFilters} 
+        locations={uniqueLocations} 
+        types={uniqueTypes} 
+      />
+      <JobList jobs={filteredJobs} />
+    </div>
+  );
+}

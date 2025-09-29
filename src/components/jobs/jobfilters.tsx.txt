@@ -1,0 +1,75 @@
+'use client';
+
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Search } from 'lucide-react';
+
+type JobFiltersProps = {
+  filters: {
+    search: string;
+    location: string;
+    type: string;
+  };
+  setFilters: React.Dispatch<React.SetStateAction<{
+    search: string;
+    location: string;
+    type: string;
+  }>>;
+  locations: string[];
+  types: string[];
+};
+
+export default function JobFilters({ filters, setFilters, locations, types }: JobFiltersProps) {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFilters(prev => ({ ...prev, search: e.target.value }));
+  };
+
+  const handleSelectChange = (name: 'location' | 'type') => (value: string) => {
+    setFilters(prev => ({ ...prev, [name]: value === 'all' ? '' : value }));
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-headline text-2xl">Filter Jobs</CardTitle>
+      </CardHeader>
+      <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input
+            type="text"
+            placeholder="Search by title, company..."
+            value={filters.search}
+            onChange={handleInputChange}
+            className="pl-10"
+          />
+        </div>
+        
+        <Select onValueChange={handleSelectChange('location')} value={filters.location || 'all'}>
+          <SelectTrigger>
+            <SelectValue placeholder="Location" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Locations</SelectItem>
+            {locations.map(loc => (
+              <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select onValueChange={handleSelectChange('type')} value={filters.type || 'all'}>
+          <SelectTrigger>
+            <SelectValue placeholder="Job Type" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Types</SelectItem>
+            {types.map(type => (
+              <SelectItem key={type} value={type}>{type}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </CardContent>
+    </Card>
+  );
+}

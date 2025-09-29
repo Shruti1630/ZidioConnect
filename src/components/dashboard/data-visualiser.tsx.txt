@@ -1,0 +1,88 @@
+'use client'
+
+import * as React from "react"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts"
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { chartData as data } from "@/lib/data"
+
+export function DataVisualizer() {
+  const [xAxisKey, setXAxisKey] = React.useState<string>("month")
+  const [yAxisKey, setYAxisKey] = React.useState<string>("desktop")
+
+  const dataKeys = Object.keys(data[0] || {})
+  const stringKeys = dataKeys.filter(key => typeof data[0][key] === 'string');
+  const numberKeys = dataKeys.filter(key => typeof data[0][key] === 'number');
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-headline">Interactive Data Chart</CardTitle>
+        <CardDescription>Select X and Y axes to visualize the data. (This is a demo with sample data)</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label className="mb-2 block text-sm font-medium text-muted-foreground">X-Axis (Categorical)</label>
+                <Select value={xAxisKey} onValueChange={setXAxisKey}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select X-axis" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {stringKeys.map(key => (
+                            <SelectItem key={key} value={key}>{key.charAt(0).toUpperCase() + key.slice(1)}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
+            <div>
+                <label className="mb-2 block text-sm font-medium text-muted-foreground">Y-Axis (Numerical)</label>
+                <Select value={yAxisKey} onValueChange={setYAxisKey}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select Y-axis" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {numberKeys.map(key => (
+                            <SelectItem key={key} value={key}>{key.charAt(0).toUpperCase() + key.slice(1)}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
+        </div>
+
+        <div className="h-[400px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={data}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <XAxis 
+                        dataKey={xAxisKey} 
+                        stroke="hsl(var(--muted-foreground))"
+                        fontSize={12}
+                        tickLine={false}
+                        axisLine={false}
+                    />
+                    <YAxis 
+                        stroke="hsl(var(--muted-foreground))"
+                        fontSize={12}
+                        tickLine={false}
+                        axisLine={false}
+                    />
+                    <Tooltip 
+                        cursor={{ fill: 'hsl(var(--muted))' }}
+                        contentStyle={{ 
+                            background: 'hsl(var(--background))', 
+                            border: '1px solid hsl(var(--border))',
+                            borderRadius: 'var(--radius)'
+                        }} 
+                    />
+                    <Legend />
+                    <Bar dataKey={yAxisKey} fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                    {yAxisKey !== 'mobile' && <Bar dataKey="mobile" fill="hsl(var(--accent))" radius={[4, 4, 0, 0]} />}
+                </BarChart>
+            </ResponsiveContainer>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

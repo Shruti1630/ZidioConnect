@@ -1,0 +1,91 @@
+import type { Job, Notification } from '@/lib/types';
+
+export const jobs: Job[] = [
+  {
+    id: '1',
+    title: 'Software Engineer Intern',
+    company: 'Innovatech Solutions',
+    location: 'San Francisco, CA',
+    type: 'Internship',
+    salary: '$35/hour',
+    description: 'Join our dynamic team as a Software Engineer Intern. You will work on exciting projects, contributing to our core products. This is a great opportunity to learn from experienced engineers in a fast-paced environment.',
+    requirements: ['Pursuing a degree in Computer Science or related field', 'Experience with JavaScript (React, Node.js)', 'Strong problem-solving skills', 'Familiarity with Git'],
+    postedAt: '2024-07-20T10:00:00Z',
+  },
+  {
+    id: '2',
+    title: 'Frontend Developer',
+    company: 'Creative Minds Inc.',
+    location: 'New York, NY',
+    type: 'Full-time',
+    salary: '$80,000 - $100,000/year',
+    description: 'We are looking for a skilled Frontend Developer to build beautiful and responsive user interfaces. You will collaborate with our design and backend teams to create seamless user experiences.',
+    requirements: ['2+ years of experience with React', 'Proficient in HTML, CSS, and TypeScript', 'Experience with RESTful APIs', 'Strong portfolio of past projects'],
+    postedAt: '2024-07-19T14:30:00Z',
+  },
+  {
+    id: '3',
+    title: 'Data Analyst Intern',
+    company: 'Data Insights Co.',
+    location: 'Austin, TX',
+    type: 'Internship',
+    description: 'As a Data Analyst Intern, you will help us make sense of large datasets, identify trends, and provide actionable insights. This role is perfect for someone passionate about data and analytics.',
+    requirements: ['Pursuing a degree in Statistics, Math, or a related field', 'Experience with SQL and Python (Pandas, NumPy)', 'Familiarity with data visualization tools like Tableau', 'Excellent analytical skills'],
+    postedAt: '2024-07-18T09:00:00Z',
+  },
+  {
+    id: '4',
+    title: 'Backend Engineer (Entry-Level)',
+    company: 'Secure Systems',
+    location: 'Remote',
+    type: 'Full-time',
+    salary: '$75,000 - $90,000/year',
+    description: 'We are hiring an entry-level Backend Engineer to help build and maintain the server-side of our applications. You will work with Java, Spring Boot, and MySQL to create robust and scalable services.',
+    requirements: ['Bachelor\'s degree in Computer Science', 'Solid understanding of Java and Spring Boot', 'Knowledge of relational databases (MySQL)', 'Eagerness to learn and grow'],
+    postedAt: '2024-07-17T11:00:00Z',
+  },
+  {
+    id: '5',
+    title: 'UX/UI Designer',
+    company: 'Pixel Perfect Agency',
+    location: 'Los Angeles, CA',
+    type: 'Contract',
+    salary: '$50 - $70/hour',
+    description: 'We need a talented UX/UI Designer for a 3-month contract to help us redesign a client\'s web application. You will be responsible for creating wireframes, mockups, and prototypes.',
+    requirements: ['3+ years of UX/UI design experience', 'Proficiency in Figma, Sketch, or Adobe XD', 'Strong understanding of user-centered design principles', 'A portfolio showcasing your design process'],
+    postedAt: '2024-07-16T16:00:00Z',
+  },
+];
+
+export const notifications: Notification[] = [
+    {
+        id: '1',
+        title: 'New Job Posting',
+        description: 'Innovatech Solutions posted a new job: Software Engineer Intern.',
+        read: false,
+        createdAt: '2024-07-20T10:05:00Z',
+    },
+    {
+        id: '2',
+        title: 'Application Viewed',
+        description: 'Your application for Frontend Developer at Creative Minds Inc. was viewed.',
+        read: false,
+        createdAt: '2024-07-21T11:00:00Z',
+    },
+    {
+        id: '3',
+        title: 'Application Update',
+        description: 'Your application for Data Analyst Intern has moved to the next stage.',
+        read: true,
+        createdAt: '2024-07-22T09:30:00Z',
+    }
+]
+
+export const chartData = [
+  { month: "January", desktop: 186, mobile: 80 },
+  { month: "February", desktop: 305, mobile: 200 },
+  { month: "March", desktop: 237, mobile: 120 },
+  { month: "April", desktop: 73, mobile: 190 },
+  { month: "May", desktop: 209, mobile: 130 },
+  { month: "June", desktop: 214, mobile: 140 },
+]

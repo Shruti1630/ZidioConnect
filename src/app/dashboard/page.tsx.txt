@@ -1,0 +1,50 @@
+'use client';
+
+import { DataVisualizer } from '@/components/dashboard/DataVisualizer';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+
+export default function DashboardPage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+
+  if (loading) {
+    return <div className="container mx-auto px-4 py-12 text-center">Loading...</div>;
+  }
+
+  if (!user) {
+    return (
+        <div className="container mx-auto px-4 py-12 text-center">
+            <p className='mb-4'>You must be logged in to view this page.</p>
+            <Button asChild>
+                <Link href="/login">
+                    Go to Login
+                </Link>
+            </Button>
+        </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <header className="mb-8">
+        <h1 className="font-headline text-5xl font-bold">Dashboard</h1>
+        <p className="mt-2 text-lg text-muted-foreground">
+          Welcome, {user.email}. Analyze data and manage your activities.
+        </p>
+      </header>
+      <div className="w-full">
+        <DataVisualizer />
+      </div>
+    </div>
+  );
+}

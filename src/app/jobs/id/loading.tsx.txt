@@ -1,0 +1,65 @@
+import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+
+export default function JobDetailLoading() {
+  return (
+    <div className="container mx-auto max-w-4xl px-4 py-12">
+      <header className="mb-8">
+        <div className="flex items-start justify-between">
+          <div>
+            <Skeleton className="h-10 w-80" />
+            <div className="mt-4 flex items-center gap-6">
+              <Skeleton className="h-5 w-48" />
+              <Skeleton className="h-5 w-32" />
+            </div>
+          </div>
+          <Skeleton className="h-8 w-24" />
+        </div>
+        <div className="mt-6 border-b pb-6">
+          <Skeleton className="h-12 w-32" />
+        </div>
+      </header>
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="md:col-span-2 space-y-8">
+          <div>
+            <Skeleton className="h-8 w-48 mb-4" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full mt-2" />
+            <Skeleton className="h-4 w-3/4 mt-2" />
+          </div>
+          <div>
+            <Skeleton className="h-8 w-40 mb-4" />
+            <div className="space-y-3">
+              <Skeleton className="h-5 w-full" />
+              <Skeleton className="h-5 w-5/6" />
+              <Skeleton className="h-5 w-full" />
+            </div>
+          </div>
+        </div>
+        <aside>
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-6 w-32" />
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-8 w-8 rounded-full" />
+                <div className="space-y-1">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-16" />
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-8 w-8 rounded-full" />
+                <div className="space-y-1">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-16" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </aside>
+      </div>
+    </div>
+  );
+}

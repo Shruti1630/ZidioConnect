@@ -1,0 +1,30 @@
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getAuth, browserLocalPersistence, initializeAuth } from 'firebase/auth';
+
+const firebaseConfig = {
+  projectId: "studio-5396738034-73878",
+  appId: "1:230792628089:web:245eb3b9490f79707011a8",
+  apiKey: "AIzaSyDQE7dcmlir4omKgqi549S1cH7pKfaFEs0",
+  authDomain: "studio-5396738034-73878.firebaseapp.com",
+  measurementId: "",
+  messagingSenderId: "230792628089"
+};
+
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
+// Ensure auth is initialized on the client
+let auth;
+if (typeof window !== 'undefined') {
+  if (!getApps().length) {
+    auth = initializeAuth(app, {
+      persistence: browserLocalPersistence,
+    });
+  } else {
+    auth = getAuth(app);
+  }
+} else {
+    auth = getAuth(app);
+}
+
+
+export { app, auth };

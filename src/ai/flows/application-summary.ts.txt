@@ -1,0 +1,46 @@
+'use server';
+@fileOverview
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const ApplicationSummaryGeneratorInputSchema = z.object({
+  resumeText: z.string().describe('The text content of the student\'s resume.'),
+  applicationDetails: z.string().describe('The details provided in the application form.'),
+});
+export type ApplicationSummaryGeneratorInput = z.infer<typeof ApplicationSummaryGeneratorInputSchema>;
+
+const ApplicationSummaryGeneratorOutputSchema = z.object({
+  summary: z.string().describe('A concise summary of the student\'s qualifications and experience.'),
+});
+export type ApplicationSummaryGeneratorOutput = z.infer<typeof ApplicationSummaryGeneratorOutputSchema>;
+
+export async function applicationSummaryGenerator(
+  input: ApplicationSummaryGeneratorInput
+): Promise<ApplicationSummaryGeneratorOutput> {
+  return applicationSummaryGeneratorFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'applicationSummaryGeneratorPrompt',
+  input: {schema: ApplicationSummaryGeneratorInputSchema},
+  output: {schema: ApplicationSummaryGeneratorOutputSchema},
+  prompt: `Summarize the following information from the student's resume and application details, highlighting the most relevant qualifications and experiences for internship and entry-level job applications:
+
+Resume:
+{{resumeText}}
+
+Application Details:
+{{applicationDetails}}`,
+});
+
+const applicationSummaryGeneratorFlow = ai.defineFlow(
+  {
+    name: 'applicationSummaryGeneratorFlow',
+    inputSchema: ApplicationSummaryGeneratorInputSchema,
+    outputSchema: ApplicationSummaryGeneratorOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);
